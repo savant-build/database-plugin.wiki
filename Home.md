@@ -15,14 +15,16 @@ database = loadPlugin(id: "org.savantbuild.plugin:database:0.2.0")
 
 The Database Plugin has a number of configuration options that are stored in the DatabaseSettings object instance inside the plugin. There are a couple of settings that are required. Other settings have defaults that should work for you, but you can change anything you want. The configuration settings are:
 
-* type (required) - The database type (currently must be either **mysql** or **postgresql**)
-* name - The database name. Defaults to the name of the project with some minor tweaks to make a valid database name
-* createArguments - Additional arguments passed to mysql or psql when creating the database
-* createUsername - The user used to create the database. Defaults to **root** for MySQL or **postgres** for PostgreSQL
-* compareUsername - The user used to connect to the database when comparing databases. Defaults to **dev**
-* comparePassword - The password used to connect to the database when comparing databases. Defaults to **dev**
-* grantUsername - The user that is granted permissions to the project database. Defaults to **dev**
-* grantPassword - The password that is used for the grant user. Defaults to **dev**
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| type | The database type (currently must be either **mysql** or **postgresql**) | String | true |
+| name | The database name. Defaults to the name of the project with some minor tweaks to make a valid database name | String | false |
+| createArguments | Additional arguments passed to mysql or psql when creating the database | String | false |
+| createUsername | The user used to create the database. Defaults to **root** for MySQL or **postgres** for PostgreSQL | String | false |
+| compareUsername | The user used to connect to the database when comparing databases. Defaults to **dev** | String | false |
+| comparePassword | The password used to connect to the database when comparing databases. Defaults to **dev** | String | false |
+| grantUsername | The user that is granted permissions to the project database. Defaults to **dev** | String | false |
+| grantPassword | The password that is used for the grant user. Defaults to **dev** | String | false |
 
 
 # Creating the Database
