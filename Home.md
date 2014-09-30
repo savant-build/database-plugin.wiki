@@ -13,18 +13,65 @@ database = loadPlugin(id: "org.savantbuild.plugin:database:0.2.0")
 
 # Configuring the Plugin
 
-The Database Plugin has a number of configuration options that are stored in the DatabaseSettings object instance inside the plugin. There are a couple of settings that are required. Other settings have defaults that should work for you, but you can change anything you want. The configuration settings are:
+The Database Plugin has a number of configuration options that are stored in the DatabaseSettings object instance inside the plugin. There are a couple of settings that are required. Other settings have defaults that should work for you, but you can change anything you want.
 
-| name | description | type | required |
-| ---- | ----------- | ---- | -------- |
-| type | The database type (currently must be either **mysql** or **postgresql**) | String | true |
-| name | The database name. Defaults to the name of the project with some minor tweaks to make a valid database name | String | false |
-| createArguments | Additional arguments passed to mysql or psql when creating the database | String | false |
-| createUsername | The user used to create the database. Defaults to **root** for MySQL or **postgres** for PostgreSQL | String | false |
-| compareUsername | The user used to connect to the database when comparing databases. Defaults to **dev** | String | false |
-| comparePassword | The password used to connect to the database when comparing databases. Defaults to **dev** | String | false |
-| grantUsername | The user that is granted permissions to the project database. Defaults to **dev** | String | false |
-| grantPassword | The password that is used for the grant user. Defaults to **dev** | String | false |
+## Database Type
+
+You must specify the database type to use. This is defined using the **type** field on the settings class like this:
+
+```groovy
+database.settings.type = "mysql"
+```
+
+Currently, this plugin supports **mysql and **postgresql** for the type. You can also change the type and re-execute the plugin methods if necessary. This allows you to setup multiple databases with different types.
+
+## Database Name
+
+You can change the name of the database that the plugin uses. This is specified by the **name** field on the settings class like this:
+
+```groovy
+database.settings.name = "foobar"
+```
+
+This will cause the plugin to use the **foobar** database. The default for the name of the database is constructed using the project name. However, any dashes in the project name are replaced with underscores. For example, if your project name is ```my-project``` the database name will be ```my_project```.
+
+## Create Arguments
+
+You can supply additional command-line arguments to the **mysql** or **psql** programs when the database is created. These are specified like this:
+
+```groovy
+database.settings.createArguments = "-f"
+```
+
+This will pass the -f argument to the command-line when creating the database.
+
+## Create Username
+
+You can change the user used to create the database. This is configured like this:
+
+```groovy
+database.settings.createUsername = "superuser"
+```
+
+The default value for **createUsername** depends on the database type you specified. For **mysql** it is **root** and for **postgresql** it is **postgres**.
+
+## Compare Username and Password
+
+When comparing two databases (described below), you can change the user and password that is used to connect to the database using the **compareUsername** and **comparePassword** fields on the settings object. Here is an example:
+
+```groovy
+database.settings.compareUsername = "user1"
+database.settings.comparePassword = "secret"
+```
+
+## Grant User
+
+After the database is create, the plugin also grants permissions to the new database to a single user. The user granted permissions is controlled by the **grantUsername** and **comparePassword** fields on the session object. Here is an example:
+
+```groovy
+database.settings.grantUsername = "dbuser"
+database.settings.grantPassword = "supersecret"
+```
 
 
 # Creating the Database
