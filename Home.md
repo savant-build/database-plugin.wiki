@@ -2,9 +2,7 @@
 
 The Savant Dependency Management Plugin provides the ability to work with project dependencies. The features of the plugin are also the public methods of the plugin class so you can refer to the JavaDoc (https://inversoft.github.io/savant-database-plugin/index.html) for more information.
 
-**LATEST VERSION: 0.4.4**
-
-**NOTE:** _The 0.4.4 version of this plugin is only compatible with Savant version 0.4.0 or higher. If you are running Savant version 0.2.x, use a 0.2.x version of this plugin. If you are running Savant version 0.3.x, use a 0.3.x version of this plugin.
+**LATEST VERSION: 1.0.0**
 
 
 ## Loading the Plugin
@@ -12,7 +10,7 @@ The Savant Dependency Management Plugin provides the ability to work with projec
 Here is how you load this plugin:
 
 ```groovy
-database = loadPlugin(id: "org.savantbuild.plugin:database:0.4.4")
+database = loadPlugin(id: "org.savantbuild.plugin:database:1.0.0")
 ```
 
 ## Configuring the Plugin
