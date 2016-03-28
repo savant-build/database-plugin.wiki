@@ -1,6 +1,6 @@
 # Database Plugin
 
-The Savant Dependency Management Plugin provides the ability to work with project dependencies. The features of the plugin are also the public methods of the plugin class so you can refer to the JavaDoc (https://inversoft.github.io/savant-database-plugin/index.html) for more information.
+The Savant Dependency Management Plugin provides the ability to work with project dependencies. The features of the plugin are also the public methods of the plugin class so you can refer to the JavaDoc (http://www.inversoft.org/savant-database-plugin/) for more information.
 
 **LATEST VERSION: 1.0.0**
 
